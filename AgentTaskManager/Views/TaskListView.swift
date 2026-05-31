@@ -2,10 +2,7 @@ import SwiftUI
 
 struct TaskListView: View {
     @Environment(TaskListViewModel.self) private var viewModel
-    @Binding var selection: AgentTask?
-    @State private var showingCreate = false
-    @State private var adoptingTask: AgentTask?
-
+    @Binding var selection: TaskSelection?
     var body: some View {
         @Bindable var viewModel = viewModel
         List(selection: $selection) {
@@ -13,7 +10,7 @@ struct TaskListView: View {
                 Section("My Tasks") {
                     ForEach(viewModel.tasks) { task in
                         TaskRowView(task: task)
-                            .tag(task)
+                            .tag(TaskSelection.managed(task))
                     }
                 }
             }
@@ -21,9 +18,8 @@ struct TaskListView: View {
             if !viewModel.discoveredAgents.isEmpty {
                 Section("Discovered") {
                     ForEach(viewModel.discoveredAgents) { agent in
-                        DiscoveredAgentRow(agent: agent) {
-                            adoptingTask = viewModel.adopt(agent)
-                        }
+                        DiscoveredAgentRow(agent: agent)
+                            .tag(TaskSelection.discovered(agent))
                     }
                 }
             }
@@ -32,17 +28,11 @@ struct TaskListView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button {
-                    showingCreate = true
+                    selection = .new
                 } label: {
                     Label("Add Task", systemImage: "plus")
                 }
             }
-        }
-        .sheet(isPresented: $showingCreate) {
-            CreateEditTaskView(editingTask: nil)
-        }
-        .sheet(item: $adoptingTask) { draft in
-            CreateEditTaskView(editingTask: draft)
         }
         .onAppear {
             viewModel.load()
@@ -84,7 +74,6 @@ private struct TaskRowView: View {
 
 private struct DiscoveredAgentRow: View {
     let agent: DiscoveredLaunchAgent
-    let onAdopt: () -> Void
 
     var body: some View {
         HStack {
@@ -102,9 +91,6 @@ private struct DiscoveredAgentRow: View {
                     .font(.caption2)
                     .foregroundStyle(.green)
             }
-            Button("Adopt") { onAdopt() }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
         }
         .padding(.vertical, 2)
     }

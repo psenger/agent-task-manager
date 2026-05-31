@@ -71,12 +71,21 @@ struct LaunchAgentServiceTests {
 
     @Test func calendarScheduleHasStartCalendarInterval() async {
         let cal = CalendarSchedule(minute: 30, hour: 9)
-        let task = makeTask(schedule: .calendar(cal))
+        let task = makeTask(schedule: .calendar([cal]))
         let plist = await service.generatePlist(task)
         #expect(plist.contains("StartCalendarInterval"))
         #expect(plist.contains("<key>Hour</key>"))
         #expect(plist.contains("<integer>9</integer>"))
         #expect(plist.contains("<key>Minute</key>"))
         #expect(plist.contains("<integer>30</integer>"))
+    }
+
+    @Test func multipleCalendarEntriesGenerateArray() async {
+        let entries = [CalendarSchedule(minute: 0, hour: 9), CalendarSchedule(minute: 0, hour: 17)]
+        let task = makeTask(schedule: .calendar(entries))
+        let plist = await service.generatePlist(task)
+        #expect(plist.contains("<array>"))
+        #expect(plist.contains("<integer>9</integer>"))
+        #expect(plist.contains("<integer>17</integer>"))
     }
 }

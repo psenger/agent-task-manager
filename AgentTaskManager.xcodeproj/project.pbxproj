@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0791B62CD0C0AD721E5D8ECB /* DiscoveredAgentDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44DA5C4A1BF63095CF200DE2 /* DiscoveredAgentDetailView.swift */; };
 		0982DD0D3A81C97D8315D3C3 /* RunHistoryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83A3E29DB407F6CF1CB0DF50 /* RunHistoryService.swift */; };
 		16E97C52994EE0DEACE35814 /* TaskDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF3FB8D49E7742B86995AD83 /* TaskDetailView.swift */; };
 		1BB9C84637F14E3970A895AF /* AgentTaskRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8AB4F7D221895DC6657A0F3 /* AgentTaskRepository.swift */; };
@@ -24,6 +25,7 @@
 		B8C8FA1150DB7A45EB76B9FE /* AgentTaskManagerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C5CEF435A321AA8F9E4D40A /* AgentTaskManagerUITests.swift */; };
 		D07A6ACF9E51CCD2985BDD77 /* LaunchAgentServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 693A66534E32B85F4C88C3E9 /* LaunchAgentServiceTests.swift */; };
 		E6DB940824D2E52BA602DFD7 /* CreateEditTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E5790689A84D261C326C319 /* CreateEditTaskView.swift */; };
+		CC11AA2233BB4455DD667788 /* TaskFormContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB99AA8877665544332211EE /* TaskFormContent.swift */; };
 		E8E7260E04BA2A5AA2A07FD5 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EFBF59586ECDFD8B3A21BDC /* NotificationService.swift */; };
 		F1B1B040306FA14830E47642 /* LaunchAgentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCFE0385FB26E9E3F2070C74 /* LaunchAgentService.swift */; };
 /* End PBXBuildFile section */
@@ -51,11 +53,13 @@
 		2777DAD36FA8D26CA3126951 /* DiscoveredLaunchAgent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoveredLaunchAgent.swift; sourceTree = "<group>"; };
 		2C3AF8746E30FFF87A296B9E /* CreateEditTaskViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateEditTaskViewModel.swift; sourceTree = "<group>"; };
 		3B734ABCD6C1C17940BC8DE8 /* RunRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunRecord.swift; sourceTree = "<group>"; };
+		44DA5C4A1BF63095CF200DE2 /* DiscoveredAgentDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoveredAgentDetailView.swift; sourceTree = "<group>"; };
 		4EB7D92519625CC422ADBF95 /* TaskListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListView.swift; sourceTree = "<group>"; };
 		5C56786DF792AD4A05F5CD13 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		693A66534E32B85F4C88C3E9 /* LaunchAgentServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAgentServiceTests.swift; sourceTree = "<group>"; };
 		6C5CEF435A321AA8F9E4D40A /* AgentTaskManagerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentTaskManagerUITests.swift; sourceTree = "<group>"; };
 		6E5790689A84D261C326C319 /* CreateEditTaskView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateEditTaskView.swift; sourceTree = "<group>"; };
+		BB99AA8877665544332211EE /* TaskFormContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskFormContent.swift; sourceTree = "<group>"; };
 		758E5CFB25CB242BC42ACC27 /* AgentTaskManager.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AgentTaskManager.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		83A3E29DB407F6CF1CB0DF50 /* RunHistoryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunHistoryService.swift; sourceTree = "<group>"; };
 		945FBCEABDC34E8BB22735B3 /* AgentTask.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentTask.swift; sourceTree = "<group>"; };
@@ -120,6 +124,8 @@
 			children = (
 				5C56786DF792AD4A05F5CD13 /* ContentView.swift */,
 				6E5790689A84D261C326C319 /* CreateEditTaskView.swift */,
+				44DA5C4A1BF63095CF200DE2 /* DiscoveredAgentDetailView.swift */,
+				BB99AA8877665544332211EE /* TaskFormContent.swift */,
 				BF3FB8D49E7742B86995AD83 /* TaskDetailView.swift */,
 				4EB7D92519625CC422ADBF95 /* TaskListView.swift */,
 			);
@@ -309,6 +315,7 @@
 				B1F0FD042771738406BEB60D /* ContentView.swift in Sources */,
 				E6DB940824D2E52BA602DFD7 /* CreateEditTaskView.swift in Sources */,
 				76A73611FD801E2C884F09B6 /* CreateEditTaskViewModel.swift in Sources */,
+				0791B62CD0C0AD721E5D8ECB /* DiscoveredAgentDetailView.swift in Sources */,
 				436A7E2E5908CC5A141B482F /* DiscoveredLaunchAgent.swift in Sources */,
 				F1B1B040306FA14830E47642 /* LaunchAgentService.swift in Sources */,
 				E8E7260E04BA2A5AA2A07FD5 /* NotificationService.swift in Sources */,
@@ -316,6 +323,7 @@
 				3F260AC8DCD2B46AB271EFEF /* RunRecord.swift in Sources */,
 				16E97C52994EE0DEACE35814 /* TaskDetailView.swift in Sources */,
 				5370987A9374062BBDA023DF /* TaskDetailViewModel.swift in Sources */,
+				CC11AA2233BB4455DD667788 /* TaskFormContent.swift in Sources */,
 				A24FB562C9DACF4D1AC2B175 /* TaskListView.swift in Sources */,
 				7B789635B017D5DF2A39529A /* TaskListViewModel.swift in Sources */,
 			);

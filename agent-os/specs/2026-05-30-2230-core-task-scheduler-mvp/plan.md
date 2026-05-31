@@ -1,5 +1,13 @@
 # Core Task Scheduler — MVP Plan
 
+## Status: CLOSED — 2026-05-31
+
+Tasks 1–4, 6–8, and 11 completed. Tasks 5, 9, and 10 partially implemented — stubs exist but
+the `DispatchSource` file watcher and notification wiring were not finished. Carried forward to
+`agent-os/specs/2026-05-31-0900-run-history-and-notifications/`.
+
+---
+
 ## Context
 
 This is a greenfield implementation of the first major feature for Agent Task Manager: a native
