@@ -1,0 +1,17 @@
+version: "1.0"
+standards:
+  - path: global/tech-stack.md
+    keywords: [tech, stack, language, swift, swiftui, xcode, framework, tooling]
+    always_inject: true
+  - path: macos/view-patterns.md
+    keywords: [view, swiftui, screen, navigation, sheet, toolbar, menu]
+  - path: macos/viewmodel-patterns.md
+    keywords: [viewmodel, observable, state, binding, environment, store]
+  - path: macos/data-persistence.md
+    keywords: [persistence, coredata, swiftdata, userdefaults, file, storage]
+  - path: macos/app-distribution.md
+    keywords: [distribution, signing, notarization, entitlement, sandbox, appstore]
+  - path: testing/unit-testing.md
+    keywords: [test, unit, mock, xctest, swift-testing, assertion]
+  - path: testing/ui-testing.md
+    keywords: [uitest, xcuitest, accessibility, automation]

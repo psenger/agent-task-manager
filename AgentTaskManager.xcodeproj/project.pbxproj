@@ -1,0 +1,621 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0982DD0D3A81C97D8315D3C3 /* RunHistoryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83A3E29DB407F6CF1CB0DF50 /* RunHistoryService.swift */; };
+		16E97C52994EE0DEACE35814 /* TaskDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF3FB8D49E7742B86995AD83 /* TaskDetailView.swift */; };
+		1BB9C84637F14E3970A895AF /* AgentTaskRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8AB4F7D221895DC6657A0F3 /* AgentTaskRepository.swift */; };
+		293012F67BFCF3F2B1E66ACC /* AgentTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = 945FBCEABDC34E8BB22735B3 /* AgentTask.swift */; };
+		325B39A49CDBE8D89B8042D7 /* AgentTaskManagerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0FFFC44F9A429C5763C88A6 /* AgentTaskManagerApp.swift */; };
+		3F260AC8DCD2B46AB271EFEF /* RunRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B734ABCD6C1C17940BC8DE8 /* RunRecord.swift */; };
+		436A7E2E5908CC5A141B482F /* DiscoveredLaunchAgent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2777DAD36FA8D26CA3126951 /* DiscoveredLaunchAgent.swift */; };
+		4BD8E9C632F170DCE7DE5C7D /* AppContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D9242317AA4B7AD7184ED37 /* AppContainer.swift */; };
+		5370987A9374062BBDA023DF /* TaskDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C93CDD26D983D53653AF24BF /* TaskDetailViewModel.swift */; };
+		76A73611FD801E2C884F09B6 /* CreateEditTaskViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C3AF8746E30FFF87A296B9E /* CreateEditTaskViewModel.swift */; };
+		7B789635B017D5DF2A39529A /* TaskListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 049AB683FA78D7688CA25808 /* TaskListViewModel.swift */; };
+		A24FB562C9DACF4D1AC2B175 /* TaskListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EB7D92519625CC422ADBF95 /* TaskListView.swift */; };
+		B1F0FD042771738406BEB60D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C56786DF792AD4A05F5CD13 /* ContentView.swift */; };
+		B52A965426C123256A7C7F0F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E138DB4CC9C6E6A9001AFC2C /* Assets.xcassets */; };
+		B8C8FA1150DB7A45EB76B9FE /* AgentTaskManagerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C5CEF435A321AA8F9E4D40A /* AgentTaskManagerUITests.swift */; };
+		D07A6ACF9E51CCD2985BDD77 /* LaunchAgentServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 693A66534E32B85F4C88C3E9 /* LaunchAgentServiceTests.swift */; };
+		E6DB940824D2E52BA602DFD7 /* CreateEditTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E5790689A84D261C326C319 /* CreateEditTaskView.swift */; };
+		E8E7260E04BA2A5AA2A07FD5 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EFBF59586ECDFD8B3A21BDC /* NotificationService.swift */; };
+		F1B1B040306FA14830E47642 /* LaunchAgentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCFE0385FB26E9E3F2070C74 /* LaunchAgentService.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3154CA9168CF32D3CA0E62D6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2B9BA9B11BDAE8E4107B11FA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 93A8E81CF4E7078F62145926;
+			remoteInfo = AgentTaskManager;
+		};
+		868F1F384CC36D70A10F6452 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2B9BA9B11BDAE8E4107B11FA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 93A8E81CF4E7078F62145926;
+			remoteInfo = AgentTaskManager;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		049AB683FA78D7688CA25808 /* TaskListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListViewModel.swift; sourceTree = "<group>"; };
+		0EFBF59586ECDFD8B3A21BDC /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		2777DAD36FA8D26CA3126951 /* DiscoveredLaunchAgent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoveredLaunchAgent.swift; sourceTree = "<group>"; };
+		2C3AF8746E30FFF87A296B9E /* CreateEditTaskViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateEditTaskViewModel.swift; sourceTree = "<group>"; };
+		3B734ABCD6C1C17940BC8DE8 /* RunRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunRecord.swift; sourceTree = "<group>"; };
+		4EB7D92519625CC422ADBF95 /* TaskListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListView.swift; sourceTree = "<group>"; };
+		5C56786DF792AD4A05F5CD13 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		693A66534E32B85F4C88C3E9 /* LaunchAgentServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAgentServiceTests.swift; sourceTree = "<group>"; };
+		6C5CEF435A321AA8F9E4D40A /* AgentTaskManagerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentTaskManagerUITests.swift; sourceTree = "<group>"; };
+		6E5790689A84D261C326C319 /* CreateEditTaskView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateEditTaskView.swift; sourceTree = "<group>"; };
+		758E5CFB25CB242BC42ACC27 /* AgentTaskManager.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AgentTaskManager.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		83A3E29DB407F6CF1CB0DF50 /* RunHistoryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunHistoryService.swift; sourceTree = "<group>"; };
+		945FBCEABDC34E8BB22735B3 /* AgentTask.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentTask.swift; sourceTree = "<group>"; };
+		9D9242317AA4B7AD7184ED37 /* AppContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppContainer.swift; sourceTree = "<group>"; };
+		A5A10F22FEA98721173EACD8 /* AgentTaskManagerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AgentTaskManagerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BF3FB8D49E7742B86995AD83 /* TaskDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskDetailView.swift; sourceTree = "<group>"; };
+		C93CDD26D983D53653AF24BF /* TaskDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskDetailViewModel.swift; sourceTree = "<group>"; };
+		D8AB4F7D221895DC6657A0F3 /* AgentTaskRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentTaskRepository.swift; sourceTree = "<group>"; };
+		DB15A4175EAD1383F9224C3C /* AgentTaskManagerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AgentTaskManagerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DCFE0385FB26E9E3F2070C74 /* LaunchAgentService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAgentService.swift; sourceTree = "<group>"; };
+		E0FFFC44F9A429C5763C88A6 /* AgentTaskManagerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentTaskManagerApp.swift; sourceTree = "<group>"; };
+		E138DB4CC9C6E6A9001AFC2C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		25D0A3D3021B1321FC44C49F /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				D8AB4F7D221895DC6657A0F3 /* AgentTaskRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		3A026D1E33D17227C7ECC5CF /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				E138DB4CC9C6E6A9001AFC2C /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		861EC4B9E9A4EF169D97BC37 /* AgentTaskManagerTests */ = {
+			isa = PBXGroup;
+			children = (
+				693A66534E32B85F4C88C3E9 /* LaunchAgentServiceTests.swift */,
+			);
+			path = AgentTaskManagerTests;
+			sourceTree = "<group>";
+		};
+		8892C99A74FC310BF49C9C5D = {
+			isa = PBXGroup;
+			children = (
+				ADDA8C4BDB14F3D7F110F282 /* AgentTaskManager */,
+				861EC4B9E9A4EF169D97BC37 /* AgentTaskManagerTests */,
+				CD01CA0C35A6E1C1C54F9419 /* AgentTaskManagerUITests */,
+				8FF0F0B3D16A5B9F7E39A7D2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8FF0F0B3D16A5B9F7E39A7D2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				758E5CFB25CB242BC42ACC27 /* AgentTaskManager.app */,
+				DB15A4175EAD1383F9224C3C /* AgentTaskManagerTests.xctest */,
+				A5A10F22FEA98721173EACD8 /* AgentTaskManagerUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		96CC36CB56F400A11D26A745 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				5C56786DF792AD4A05F5CD13 /* ContentView.swift */,
+				6E5790689A84D261C326C319 /* CreateEditTaskView.swift */,
+				BF3FB8D49E7742B86995AD83 /* TaskDetailView.swift */,
+				4EB7D92519625CC422ADBF95 /* TaskListView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		ADDA8C4BDB14F3D7F110F282 /* AgentTaskManager */ = {
+			isa = PBXGroup;
+			children = (
+				E0FFFC44F9A429C5763C88A6 /* AgentTaskManagerApp.swift */,
+				EED0881DF0879504E92337DB /* Models */,
+				25D0A3D3021B1321FC44C49F /* Repositories */,
+				3A026D1E33D17227C7ECC5CF /* Resources */,
+				E25E3216F2F82A00B6AFCE69 /* Services */,
+				C73040C592DA851B39677372 /* Utilities */,
+				FC003EE3FB0B8F17EF74C98A /* ViewModels */,
+				96CC36CB56F400A11D26A745 /* Views */,
+			);
+			path = AgentTaskManager;
+			sourceTree = "<group>";
+		};
+		C73040C592DA851B39677372 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				9D9242317AA4B7AD7184ED37 /* AppContainer.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		CD01CA0C35A6E1C1C54F9419 /* AgentTaskManagerUITests */ = {
+			isa = PBXGroup;
+			children = (
+				6C5CEF435A321AA8F9E4D40A /* AgentTaskManagerUITests.swift */,
+			);
+			path = AgentTaskManagerUITests;
+			sourceTree = "<group>";
+		};
+		E25E3216F2F82A00B6AFCE69 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				DCFE0385FB26E9E3F2070C74 /* LaunchAgentService.swift */,
+				0EFBF59586ECDFD8B3A21BDC /* NotificationService.swift */,
+				83A3E29DB407F6CF1CB0DF50 /* RunHistoryService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		EED0881DF0879504E92337DB /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				945FBCEABDC34E8BB22735B3 /* AgentTask.swift */,
+				2777DAD36FA8D26CA3126951 /* DiscoveredLaunchAgent.swift */,
+				3B734ABCD6C1C17940BC8DE8 /* RunRecord.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		FC003EE3FB0B8F17EF74C98A /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				2C3AF8746E30FFF87A296B9E /* CreateEditTaskViewModel.swift */,
+				C93CDD26D983D53653AF24BF /* TaskDetailViewModel.swift */,
+				049AB683FA78D7688CA25808 /* TaskListViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1C7B71F24192AC6A0A514910 /* AgentTaskManagerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3D28DCEC6EECADD045357117 /* Build configuration list for PBXNativeTarget "AgentTaskManagerTests" */;
+			buildPhases = (
+				2A4A5E8654BD0562C38E4F9B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BB826FDC3F49D9E27DCB622E /* PBXTargetDependency */,
+			);
+			name = AgentTaskManagerTests;
+			packageProductDependencies = (
+			);
+			productName = AgentTaskManagerTests;
+			productReference = DB15A4175EAD1383F9224C3C /* AgentTaskManagerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		93A8E81CF4E7078F62145926 /* AgentTaskManager */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 93270F5B53E412F1F04E68FA /* Build configuration list for PBXNativeTarget "AgentTaskManager" */;
+			buildPhases = (
+				1B9BEF3272601757CBC5CF45 /* Sources */,
+				AF0CD468E281635B774B20AD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AgentTaskManager;
+			packageProductDependencies = (
+			);
+			productName = AgentTaskManager;
+			productReference = 758E5CFB25CB242BC42ACC27 /* AgentTaskManager.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B0E323B7DA4C4CF5995E8A35 /* AgentTaskManagerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 88F8CA494A1D537F76076FD0 /* Build configuration list for PBXNativeTarget "AgentTaskManagerUITests" */;
+			buildPhases = (
+				1F1A84C6D0C9249C2EE0A0E9 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E5F9471E718A3EA49403F2E0 /* PBXTargetDependency */,
+			);
+			name = AgentTaskManagerUITests;
+			packageProductDependencies = (
+			);
+			productName = AgentTaskManagerUITests;
+			productReference = A5A10F22FEA98721173EACD8 /* AgentTaskManagerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2B9BA9B11BDAE8E4107B11FA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					1C7B71F24192AC6A0A514910 = {
+						ProvisioningStyle = Automatic;
+					};
+					93A8E81CF4E7078F62145926 = {
+						ProvisioningStyle = Automatic;
+					};
+					B0E323B7DA4C4CF5995E8A35 = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 93A8E81CF4E7078F62145926;
+					};
+				};
+			};
+			buildConfigurationList = 958A1CCC303A764E26B23095 /* Build configuration list for PBXProject "AgentTaskManager" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 8892C99A74FC310BF49C9C5D;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 8FF0F0B3D16A5B9F7E39A7D2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				93A8E81CF4E7078F62145926 /* AgentTaskManager */,
+				1C7B71F24192AC6A0A514910 /* AgentTaskManagerTests */,
+				B0E323B7DA4C4CF5995E8A35 /* AgentTaskManagerUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AF0CD468E281635B774B20AD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B52A965426C123256A7C7F0F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1B9BEF3272601757CBC5CF45 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				293012F67BFCF3F2B1E66ACC /* AgentTask.swift in Sources */,
+				325B39A49CDBE8D89B8042D7 /* AgentTaskManagerApp.swift in Sources */,
+				1BB9C84637F14E3970A895AF /* AgentTaskRepository.swift in Sources */,
+				4BD8E9C632F170DCE7DE5C7D /* AppContainer.swift in Sources */,
+				B1F0FD042771738406BEB60D /* ContentView.swift in Sources */,
+				E6DB940824D2E52BA602DFD7 /* CreateEditTaskView.swift in Sources */,
+				76A73611FD801E2C884F09B6 /* CreateEditTaskViewModel.swift in Sources */,
+				436A7E2E5908CC5A141B482F /* DiscoveredLaunchAgent.swift in Sources */,
+				F1B1B040306FA14830E47642 /* LaunchAgentService.swift in Sources */,
+				E8E7260E04BA2A5AA2A07FD5 /* NotificationService.swift in Sources */,
+				0982DD0D3A81C97D8315D3C3 /* RunHistoryService.swift in Sources */,
+				3F260AC8DCD2B46AB271EFEF /* RunRecord.swift in Sources */,
+				16E97C52994EE0DEACE35814 /* TaskDetailView.swift in Sources */,
+				5370987A9374062BBDA023DF /* TaskDetailViewModel.swift in Sources */,
+				A24FB562C9DACF4D1AC2B175 /* TaskListView.swift in Sources */,
+				7B789635B017D5DF2A39529A /* TaskListViewModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1F1A84C6D0C9249C2EE0A0E9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B8C8FA1150DB7A45EB76B9FE /* AgentTaskManagerUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2A4A5E8654BD0562C38E4F9B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D07A6ACF9E51CCD2985BDD77 /* LaunchAgentServiceTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		BB826FDC3F49D9E27DCB622E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 93A8E81CF4E7078F62145926 /* AgentTaskManager */;
+			targetProxy = 3154CA9168CF32D3CA0E62D6 /* PBXContainerItemProxy */;
+		};
+		E5F9471E718A3EA49403F2E0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 93A8E81CF4E7078F62145926 /* AgentTaskManager */;
+			targetProxy = 868F1F384CC36D70A10F6452 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		25B1B2058532829E5B4BD0A7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		4C3EF238342216BFE58C8BB5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		5705C3E452B42FDB83412DD5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Agent Task Manager";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.psenger.AgentTaskManager;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		7A71064A127C57F211170DD8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.psenger.AgentTaskManagerTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AgentTaskManager.app/Contents/MacOS/AgentTaskManager";
+			};
+			name = Debug;
+		};
+		8FD6B91A467A9BFC983F7F0D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.psenger.AgentTaskManagerUITests;
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = AgentTaskManager;
+			};
+			name = Debug;
+		};
+		D6245CCA1A9901CAECE9BFCD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Agent Task Manager";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.psenger.AgentTaskManager;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		E4B651BE4EB9956620D00452 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.psenger.AgentTaskManagerTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AgentTaskManager.app/Contents/MacOS/AgentTaskManager";
+			};
+			name = Release;
+		};
+		E93547D6D48FDA9646B24D99 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.psenger.AgentTaskManagerUITests;
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = AgentTaskManager;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3D28DCEC6EECADD045357117 /* Build configuration list for PBXNativeTarget "AgentTaskManagerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A71064A127C57F211170DD8 /* Debug */,
+				E4B651BE4EB9956620D00452 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		88F8CA494A1D537F76076FD0 /* Build configuration list for PBXNativeTarget "AgentTaskManagerUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8FD6B91A467A9BFC983F7F0D /* Debug */,
+				E93547D6D48FDA9646B24D99 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		93270F5B53E412F1F04E68FA /* Build configuration list for PBXNativeTarget "AgentTaskManager" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D6245CCA1A9901CAECE9BFCD /* Debug */,
+				5705C3E452B42FDB83412DD5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		958A1CCC303A764E26B23095 /* Build configuration list for PBXProject "AgentTaskManager" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				25B1B2058532829E5B4BD0A7 /* Debug */,
+				4C3EF238342216BFE58C8BB5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 2B9BA9B11BDAE8E4107B11FA /* Project object */;
+}
