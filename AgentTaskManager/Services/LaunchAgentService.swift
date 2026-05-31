@@ -35,8 +35,8 @@ actor LaunchAgentService {
             scheduleXML = "\t<key>RunAtLoad</key>\n\t<true/>\n"
         case .interval(let seconds):
             scheduleXML = "\t<key>StartInterval</key>\n\t<integer>\(seconds)</integer>\n"
-        case .calendar(let cal):
-            scheduleXML = calendarScheduleXML(cal)
+        case .calendar(let entries):
+            scheduleXML = calendarScheduleXML(entries)
         }
 
         return """
@@ -63,14 +63,23 @@ actor LaunchAgentService {
         """
     }
 
-    private func calendarScheduleXML(_ cal: CalendarSchedule) -> String {
-        var entries = ""
-        if let minute = cal.minute { entries += "\t\t<key>Minute</key>\n\t\t<integer>\(minute)</integer>\n" }
-        if let hour = cal.hour { entries += "\t\t<key>Hour</key>\n\t\t<integer>\(hour)</integer>\n" }
-        if let weekday = cal.weekday { entries += "\t\t<key>Weekday</key>\n\t\t<integer>\(weekday)</integer>\n" }
-        if let day = cal.day { entries += "\t\t<key>Day</key>\n\t\t<integer>\(day)</integer>\n" }
-        if let month = cal.month { entries += "\t\t<key>Month</key>\n\t\t<integer>\(month)</integer>\n" }
-        return "\t<key>StartCalendarInterval</key>\n\t<dict>\n\(entries)\t</dict>\n"
+    private func calendarScheduleXML(_ schedules: [CalendarSchedule]) -> String {
+        guard !schedules.isEmpty else { return "" }
+        if schedules.count == 1 {
+            return "\t<key>StartCalendarInterval</key>\n\t<dict>\n\(calendarEntryXML(schedules[0]))\t</dict>\n"
+        }
+        let dicts = schedules.map { "\t\t<dict>\n\(calendarEntryXML($0, indent: "\t\t\t"))\t\t</dict>" }.joined(separator: "\n")
+        return "\t<key>StartCalendarInterval</key>\n\t<array>\n\(dicts)\n\t</array>\n"
+    }
+
+    private func calendarEntryXML(_ cal: CalendarSchedule, indent: String = "\t\t") -> String {
+        var xml = ""
+        if let minute = cal.minute { xml += "\(indent)<key>Minute</key>\n\(indent)<integer>\(minute)</integer>\n" }
+        if let hour = cal.hour { xml += "\(indent)<key>Hour</key>\n\(indent)<integer>\(hour)</integer>\n" }
+        if let weekday = cal.weekday { xml += "\(indent)<key>Weekday</key>\n\(indent)<integer>\(weekday)</integer>\n" }
+        if let day = cal.day { xml += "\(indent)<key>Day</key>\n\(indent)<integer>\(day)</integer>\n" }
+        if let month = cal.month { xml += "\(indent)<key>Month</key>\n\(indent)<integer>\(month)</integer>\n" }
+        return xml
     }
 
     func install(_ task: AgentTask) throws {
@@ -127,6 +136,22 @@ actor LaunchAgentService {
                 else { return nil }
 
                 let args = plist["ProgramArguments"] as? [String] ?? []
+
+                // KeepAlive can be a plain Bool or a conditions dict — treat either as true
+                let keepAlive: Bool
+                if let b = plist["KeepAlive"] as? Bool { keepAlive = b }
+                else { keepAlive = plist["KeepAlive"] != nil }
+
+                // StartCalendarInterval can be a single dict or an array of dicts
+                let calendarIntervals: [[String: Int]]?
+                if let single = plist["StartCalendarInterval"] as? [String: Int] {
+                    calendarIntervals = [single]
+                } else if let multi = plist["StartCalendarInterval"] as? [[String: Int]] {
+                    calendarIntervals = multi
+                } else {
+                    calendarIntervals = nil
+                }
+
                 return DiscoveredLaunchAgent(
                     label: label,
                     plistURL: url,
@@ -134,7 +159,11 @@ actor LaunchAgentService {
                     workingDirectory: plist["WorkingDirectory"] as? String,
                     stdoutPath: plist["StandardOutPath"] as? String,
                     stderrPath: plist["StandardErrorPath"] as? String,
-                    isLoaded: isLoaded(label: label)
+                    isLoaded: isLoaded(label: label),
+                    runAtLoad: plist["RunAtLoad"] as? Bool ?? false,
+                    keepAlive: keepAlive,
+                    startInterval: plist["StartInterval"] as? Int,
+                    startCalendarInterval: calendarIntervals
                 )
             }
             .sorted { $0.label < $1.label }

@@ -34,23 +34,35 @@ struct TaskDetailView: View {
 private struct TaskDetailContentView: View {
     let task: AgentTask
     @Bindable var viewModel: TaskDetailViewModel
+    @State private var showingEdit = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            taskSummaryHeader
-
-            Divider()
+        VSplitView {
+            taskForm
+                .frame(minHeight: 220)
 
             runHistoryList
+                .frame(minHeight: 120)
         }
         .navigationTitle(task.name)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                Button("Run Now") {
-                    viewModel.runNow()
-                }
-                .disabled(!task.isEnabled)
+                Button("Run Now") { viewModel.runNow() }
+                    .disabled(!task.isEnabled)
             }
+            ToolbarItem(placement: .primaryAction) {
+                Button("Edit") { showingEdit = true }
+            }
+        }
+        .sheet(isPresented: $showingEdit) {
+            NavigationStack {
+                CreateEditTaskView(editingTask: task) { _ in
+                    showingEdit = false
+                } onCancel: {
+                    showingEdit = false
+                }
+            }
+            .frame(minWidth: 520, minHeight: 560)
         }
         .alert("Error", isPresented: Binding(
             get: { viewModel.errorMessage != nil },
@@ -62,14 +74,24 @@ private struct TaskDetailContentView: View {
         }
     }
 
-    private var taskSummaryHeader: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            LabeledContent("Schedule", value: task.scheduleDescription)
-            LabeledContent("Working Directory", value: task.workingDirectory)
-            LabeledContent("Task File", value: task.taskFilePath)
-            LabeledContent("Output Log", value: task.stdoutPath)
+    private var taskForm: some View {
+        Form {
+            Section("Task") {
+                LabeledContent("Name", value: task.name)
+                LabeledContent("Task File", value: task.taskFilePath)
+                LabeledContent("Working Directory", value: task.workingDirectory)
+                LabeledContent("Schedule", value: task.scheduleDescription)
+                LabeledContent("Enabled", value: task.isEnabled ? "Yes" : "No")
+            }
+            Section("Output") {
+                LabeledContent("Stdout Log", value: task.stdoutPath)
+                LabeledContent("Stderr Log", value: task.stderrPath)
+            }
+            Section("Advanced") {
+                LabeledContent("Claude Binary", value: task.claudeBinaryPath)
+            }
         }
-        .padding()
+        .formStyle(.grouped)
     }
 
     private var runHistoryList: some View {
@@ -124,7 +146,7 @@ private struct RunRecordRow: View {
         workingDirectory: "/Users/dev/project",
         stdoutPath: "/tmp/review.log",
         stderrPath: "/tmp/review.err",
-        schedule: .calendar(CalendarSchedule(minute: 0, hour: 9))
+        schedule: .calendar([CalendarSchedule(minute: 0, hour: 9)])
     ))
     .frame(width: 620, height: 500)
 }

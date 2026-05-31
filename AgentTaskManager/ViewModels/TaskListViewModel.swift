@@ -29,9 +29,6 @@ final class TaskListViewModel {
         }
     }
 
-    func adopt(_ discovered: DiscoveredLaunchAgent) -> AgentTask {
-        discovered.draftAgentTask()
-    }
 
     func delete(_ task: AgentTask) {
         Task {

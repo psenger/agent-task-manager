@@ -20,8 +20,11 @@ struct AgentTask: Identifiable, Codable, Hashable, Sendable {
         switch schedule {
         case .manual: return "Manual"
         case .onLogin: return "On Login"
-        case .interval(let seconds): return "Every \(seconds)s"
-        case .calendar(let cal): return cal.description
+        case .interval(let seconds):
+            if seconds < 3600 { return "Every \(seconds / 60)m" }
+            return "Every \(seconds / 3600)h"
+        case .calendar(let entries):
+            return entries.map { $0.shortDescription }.joined(separator: ", ")
         }
     }
 }
@@ -30,7 +33,7 @@ enum AgentSchedule: Codable, Hashable, Sendable {
     case manual
     case onLogin
     case interval(seconds: Int)
-    case calendar(CalendarSchedule)
+    case calendar([CalendarSchedule])
 }
 
 struct CalendarSchedule: Codable, Hashable, Sendable {
@@ -40,13 +43,23 @@ struct CalendarSchedule: Codable, Hashable, Sendable {
     var day: Int?
     var month: Int?
 
-    var description: String {
-        if let hour, let minute {
-            return String(format: "Daily at %02d:%02d", hour, minute)
+    private static let weekdayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+
+    var shortDescription: String {
+        let time = hour.map { String(format: "%02d:%02d", $0, minute ?? 0) } ?? "?:??"
+        if let weekday, weekday < Self.weekdayNames.count {
+            return "\(Self.weekdayNames[weekday]) \(time)"
         }
-        if let hour {
-            return "Hourly at minute \(hour)"
+        if let day { return "\(ordinal(day)) \(time)" }
+        return time
+    }
+
+    private func ordinal(_ n: Int) -> String {
+        switch n {
+        case 1: return "1st"
+        case 2: return "2nd"
+        case 3: return "3rd"
+        default: return "\(n)th"
         }
-        return "Scheduled"
     }
 }
