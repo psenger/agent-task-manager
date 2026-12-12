@@ -3,11 +3,15 @@ import Foundation
 final class AgentTaskRepository: Sendable {
     private let fileURL: URL
 
-    init() {
+    convenience init() {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         let dir = support.appendingPathComponent("AgentTaskManager")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        fileURL = dir.appendingPathComponent("tasks.json")
+        self.init(fileURL: dir.appendingPathComponent("tasks.json"))
+    }
+
+    init(fileURL: URL) {
+        self.fileURL = fileURL
     }
 
     func load() throws -> [AgentTask] {

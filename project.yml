@@ -20,22 +20,26 @@ targets:
   AgentTaskManager:
     type: application
     platform: macOS
+    productName: Agent Task Manager
     sources:
       - path: AgentTaskManager
         excludes:
           - "**/.gitkeep"
     settings:
       base:
+        PRODUCT_NAME: Agent Task Manager
+        PRODUCT_MODULE_NAME: AgentTaskManager
         PRODUCT_BUNDLE_IDENTIFIER: com.psenger.AgentTaskManager
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         COMBINE_HIDPI_IMAGES: YES
         ENABLE_HARDENED_RUNTIME: YES
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: Agent Task Manager
+        INFOPLIST_KEY_CFBundleDisplayName: $(PRODUCT_NAME)
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
         INFOPLIST_KEY_NSHumanReadableCopyright: ""
         LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
-        MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "2"
         CODE_SIGN_STYLE: Automatic
 
   AgentTaskManagerTests:

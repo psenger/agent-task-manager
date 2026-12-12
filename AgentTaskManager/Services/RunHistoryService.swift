@@ -3,11 +3,15 @@ import Foundation
 final class RunHistoryService: Sendable {
     private let runsDirectory: URL
 
-    init() {
+    convenience init() {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         let dir = support.appendingPathComponent("AgentTaskManager/runs")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        runsDirectory = dir
+        self.init(runsDirectory: dir)
+    }
+
+    init(runsDirectory: URL) {
+        self.runsDirectory = runsDirectory
     }
 
     func loadRecords(for taskId: UUID) throws -> [RunRecord] {

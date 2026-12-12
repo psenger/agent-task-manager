@@ -82,11 +82,10 @@ struct DiscoveredLaunchAgent: Identifiable, Hashable, Sendable {
 
         return AgentTask(
             name: label,
-            taskFilePath: "",
+            execution: .prompt(filePath: "", cliPath: programArguments.first ?? TaskExecution.defaultLLMCLIPath),
             workingDirectory: workingDirectory ?? "",
             stdoutPath: stdoutPath ?? "",
             stderrPath: stderrPath ?? "",
-            claudeBinaryPath: programArguments.first ?? "/usr/local/bin/claude",
             schedule: schedule,
             isEnabled: isLoaded
         )

@@ -2,13 +2,14 @@ import SwiftUI
 
 struct CreateEditTaskView: View {
     let editingTask: AgentTask?
-    let onSave: (AgentTask) -> Void
+    let onSave: (AgentTask) throws -> Void
     let onCancel: () -> Void
 
     @State private var viewModel = CreateEditTaskViewModel()
+    @State private var saveError: String?
 
     var body: some View {
-        TaskFormContent(viewModel: viewModel)
+        TaskFormContent(viewModel: viewModel, allowsTaskKindSelection: editingTask == nil, saveError: saveError)
             .navigationTitle(editingTask == nil ? "New Task" : "Edit Task")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -16,7 +17,11 @@ struct CreateEditTaskView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
-                        onSave(viewModel.buildTask(editing: editingTask))
+                        do {
+                            try onSave(viewModel.buildTask(editing: editingTask))
+                        } catch {
+                            saveError = error.localizedDescription
+                        }
                     }
                     .disabled(!viewModel.isValid)
                 }

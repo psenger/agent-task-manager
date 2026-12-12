@@ -5,17 +5,31 @@ import Observation
 @MainActor
 final class CreateEditTaskViewModel {
     var name: String = ""
+    var taskKind: TaskKind = .prompt
     var taskFilePath: String = ""
+    var llmCLIPath = TaskExecution.defaultLLMCLIPath
+    var executablePath = ""
+    var arguments: [Argument] = []
     var workingDirectory: String = ""
     var stdoutPath: String = ""
     var stderrPath: String = ""
-    var claudeBinaryPath: String = "/usr/local/bin/claude"
     var scheduleType: ScheduleType = .manual
     var intervalValue: Int = 1
     var intervalUnit: IntervalUnit = .hours
     var calendarGranularity: CalendarGranularity = .daily
     var calendarEntries: [CalendarEntry] = [CalendarEntry()]
     var isEnabled: Bool = false
+    private var originalSchedule: (stored: AgentSchedule, form: AgentSchedule)?
+
+    enum TaskKind: String, CaseIterable {
+        case prompt = "LLM Prompt"
+        case command = "Command or Script"
+    }
+
+    struct Argument: Identifiable {
+        let id = UUID()
+        var value = ""
+    }
 
     struct CalendarEntry: Identifiable {
         var id = UUID()
@@ -51,10 +65,20 @@ final class CreateEditTaskViewModel {
 
     var isValid: Bool {
         !name.trimmingCharacters(in: .whitespaces).isEmpty
-            && !taskFilePath.isEmpty
             && !workingDirectory.isEmpty
             && !stdoutPath.isEmpty
             && !stderrPath.isEmpty
+            && (taskKind == .prompt ? !taskFilePath.isEmpty : commandValidationMessage == nil)
+    }
+
+    var commandValidationMessage: String? {
+        guard executablePath.hasPrefix("/") else {
+            return "Enter an absolute executable path, such as /bin/zsh."
+        }
+        guard !executablePath.utf8.contains(0), arguments.allSatisfy({ !$0.value.utf8.contains(0) }) else {
+            return "Executable paths and arguments must contain valid text without null characters."
+        }
+        return nil
     }
 
     func addCalendarEntry() {
@@ -68,11 +92,19 @@ final class CreateEditTaskViewModel {
 
     func populate(from task: AgentTask) {
         name = task.name
-        taskFilePath = task.taskFilePath
+        switch task.execution {
+        case .prompt(let filePath, let cliPath):
+            taskKind = .prompt
+            taskFilePath = filePath
+            llmCLIPath = cliPath
+        case .command(let path, let values):
+            taskKind = .command
+            executablePath = path
+            arguments = values.map { Argument(value: $0) }
+        }
         workingDirectory = task.workingDirectory
         stdoutPath = task.stdoutPath
         stderrPath = task.stderrPath
-        claudeBinaryPath = task.claudeBinaryPath
         isEnabled = task.isEnabled
         switch task.schedule {
         case .manual:
@@ -85,9 +117,8 @@ final class CreateEditTaskViewModel {
             else { intervalValue = max(1, s / 60); intervalUnit = .minutes }
         case .calendar(let entries):
             scheduleType = .calendar
-            guard let first = entries.first else { return }
-            if first.weekday != nil { calendarGranularity = .weekly }
-            else if first.day != nil { calendarGranularity = .monthly }
+            if entries.first?.weekday != nil { calendarGranularity = .weekly }
+            else if entries.first?.day != nil { calendarGranularity = .monthly }
             else { calendarGranularity = .daily }
             calendarEntries = entries.map { cal -> CalendarEntry in
                 var comps = DateComponents()
@@ -100,30 +131,41 @@ final class CreateEditTaskViewModel {
                 return entry
             }
         }
+        originalSchedule = (task.schedule, scheduleFromForm)
     }
 
     func buildTask(editing existing: AgentTask? = nil) -> AgentTask {
-        let schedule: AgentSchedule = switch scheduleType {
-        case .manual: .manual
-        case .onLogin: .onLogin
-        case .interval: .interval(seconds: intervalUnit.toSeconds(intervalValue))
-        case .calendar: .calendar(calendarEntries.map { buildCalendarSchedule($0) })
+        let execution: TaskExecution = switch taskKind {
+        case .prompt: .prompt(filePath: taskFilePath, cliPath: llmCLIPath)
+        case .command: .command(executablePath: executablePath, arguments: arguments.map(\.value))
         }
+        let schedule = scheduleFromForm
         var task = AgentTask(
             name: name,
-            taskFilePath: taskFilePath,
+            execution: execution,
             workingDirectory: workingDirectory,
             stdoutPath: stdoutPath,
             stderrPath: stderrPath,
-            claudeBinaryPath: claudeBinaryPath,
             schedule: schedule,
-            isEnabled: isEnabled
+            isEnabled: taskKind == .prompt && isEnabled
         )
         if let existing {
             task.id = existing.id
             task.createdAt = existing.createdAt
         }
+        if let originalSchedule, originalSchedule.form == schedule {
+            task.schedule = originalSchedule.stored
+        }
         return task
+    }
+
+    private var scheduleFromForm: AgentSchedule {
+        switch scheduleType {
+        case .manual: .manual
+        case .onLogin: .onLogin
+        case .interval: .interval(seconds: intervalUnit.toSeconds(intervalValue))
+        case .calendar: .calendar(calendarEntries.map { buildCalendarSchedule($0) })
+        }
     }
 
     private func buildCalendarSchedule(_ entry: CalendarEntry) -> CalendarSchedule {

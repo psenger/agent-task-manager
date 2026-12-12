@@ -5,7 +5,7 @@ struct TaskDetailView: View {
     @State private var viewModel: TaskDetailViewModel?
 
     var body: some View {
-        Group {
+        ZStack {
             if let vm = viewModel {
                 TaskDetailContentView(task: task, viewModel: vm)
             }
@@ -32,6 +32,7 @@ struct TaskDetailView: View {
 }
 
 private struct TaskDetailContentView: View {
+    @Environment(TaskListViewModel.self) private var taskList
     let task: AgentTask
     @Bindable var viewModel: TaskDetailViewModel
     @State private var showingEdit = false
@@ -52,11 +53,13 @@ private struct TaskDetailContentView: View {
             }
             ToolbarItem(placement: .primaryAction) {
                 Button("Edit") { showingEdit = true }
+                    .disabled(task.execution.isCommand && (task.isEnabled || taskList.isChangingEnabledState(task.id)))
             }
         }
         .sheet(isPresented: $showingEdit) {
             NavigationStack {
-                CreateEditTaskView(editingTask: task) { _ in
+                CreateEditTaskView(editingTask: task) { saved in
+                    try taskList.save(saved)
                     showingEdit = false
                 } onCancel: {
                     showingEdit = false
@@ -78,7 +81,16 @@ private struct TaskDetailContentView: View {
         Form {
             Section("Task") {
                 LabeledContent("Name", value: task.name)
-                LabeledContent("Task File", value: task.taskFilePath)
+                switch task.execution {
+                case .prompt(let filePath, _):
+                    LabeledContent("Task File", value: filePath)
+                case .command(let executablePath, _):
+                    LabeledContent("Executable Path", value: executablePath)
+                    if task.isEnabled {
+                        Text("Turn off this task before editing.")
+                            .foregroundStyle(.secondary)
+                    }
+                }
                 LabeledContent("Working Directory", value: task.workingDirectory)
                 LabeledContent("Schedule", value: task.scheduleDescription)
                 LabeledContent("Enabled", value: task.isEnabled ? "Yes" : "No")
@@ -87,8 +99,20 @@ private struct TaskDetailContentView: View {
                 LabeledContent("Stdout Log", value: task.stdoutPath)
                 LabeledContent("Stderr Log", value: task.stderrPath)
             }
-            Section("Advanced") {
-                LabeledContent("Claude Binary", value: task.claudeBinaryPath)
+            switch task.execution {
+            case .prompt(_, let cliPath):
+                Section("Advanced") {
+                    LabeledContent("LLM CLI Path", value: cliPath)
+                }
+            case .command(_, let arguments) where !arguments.isEmpty:
+                Section("Arguments") {
+                    ForEach(arguments.indices, id: \.self) { index in
+                        LabeledContent("Argument \(index + 1)",
+                                       value: arguments[index].isEmpty ? "Empty argument" : arguments[index])
+                    }
+                }
+            case .command:
+                EmptyView()
             }
         }
         .formStyle(.grouped)
@@ -142,11 +166,12 @@ private struct RunRecordRow: View {
 #Preview {
     TaskDetailView(task: AgentTask(
         name: "Daily Review",
-        taskFilePath: "/Users/dev/project/task.md",
+        execution: .prompt(filePath: "/Users/dev/project/task.md", cliPath: TaskExecution.defaultLLMCLIPath),
         workingDirectory: "/Users/dev/project",
         stdoutPath: "/tmp/review.log",
         stderrPath: "/tmp/review.err",
         schedule: .calendar([CalendarSchedule(minute: 0, hour: 9)])
     ))
+    .environment(TaskListViewModel(repository: AgentTaskRepository(), launchAgentService: LaunchAgentService()))
     .frame(width: 620, height: 500)
 }

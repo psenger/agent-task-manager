@@ -4,12 +4,14 @@ enum LaunchAgentError: Error, LocalizedError {
     case plistWriteFailure(Error)
     case launchctlFailed(exitCode: Int32, output: String)
     case agentNotInstalled
+    case invalidExecutable(String)
 
     var errorDescription: String? {
         switch self {
         case .plistWriteFailure(let err): return "Failed to write plist: \(err.localizedDescription)"
         case .launchctlFailed(let code, let out): return "launchctl failed (exit \(code)): \(out)"
         case .agentNotInstalled: return "Agent plist is not installed"
+        case .invalidExecutable(let path): return "Choose an absolute path to an executable file. \(path) cannot be run."
         }
     }
 }
@@ -26,68 +28,80 @@ actor LaunchAgentService {
         launchAgentsDirectory.appendingPathComponent("\(task.plistLabel).plist")
     }
 
-    func generatePlist(_ task: AgentTask) -> String {
-        var scheduleXML = ""
+    func generatePlist(_ task: AgentTask) throws -> Data {
+        var plist: [String: Any] = [
+            "Label": task.plistLabel,
+            "ProgramArguments": task.execution.programArguments,
+            "WorkingDirectory": task.workingDirectory,
+            "StandardOutPath": task.stdoutPath,
+            "StandardErrorPath": task.stderrPath
+        ]
+
         switch task.schedule {
         case .manual:
             break
         case .onLogin:
-            scheduleXML = "\t<key>RunAtLoad</key>\n\t<true/>\n"
+            plist["RunAtLoad"] = true
         case .interval(let seconds):
-            scheduleXML = "\t<key>StartInterval</key>\n\t<integer>\(seconds)</integer>\n"
+            plist["StartInterval"] = seconds
         case .calendar(let entries):
-            scheduleXML = calendarScheduleXML(entries)
+            let calendars = entries.map { entry in
+                [
+                    "Minute": entry.minute,
+                    "Hour": entry.hour,
+                    "Weekday": entry.weekday,
+                    "Day": entry.day,
+                    "Month": entry.month
+                ].compactMapValues { $0 }
+            }
+            if calendars.count == 1 {
+                plist["StartCalendarInterval"] = calendars[0]
+            } else if !calendars.isEmpty {
+                plist["StartCalendarInterval"] = calendars
+            }
         }
 
-        return """
-        <?xml version="1.0" encoding="UTF-8"?>
-        <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-        <plist version="1.0">
-        <dict>
-        \t<key>Label</key>
-        \t<string>\(task.plistLabel)</string>
-        \t<key>ProgramArguments</key>
-        \t<array>
-        \t\t<string>\(task.claudeBinaryPath)</string>
-        \t\t<string>-p</string>
-        \t\t<string>run the prompt @\(URL(fileURLWithPath: task.taskFilePath).lastPathComponent)</string>
-        \t</array>
-        \t<key>WorkingDirectory</key>
-        \t<string>\(task.workingDirectory)</string>
-        \t<key>StandardOutPath</key>
-        \t<string>\(task.stdoutPath)</string>
-        \t<key>StandardErrorPath</key>
-        \t<string>\(task.stderrPath)</string>
-        \(scheduleXML)</dict>
-        </plist>
-        """
-    }
-
-    private func calendarScheduleXML(_ schedules: [CalendarSchedule]) -> String {
-        guard !schedules.isEmpty else { return "" }
-        if schedules.count == 1 {
-            return "\t<key>StartCalendarInterval</key>\n\t<dict>\n\(calendarEntryXML(schedules[0]))\t</dict>\n"
-        }
-        let dicts = schedules.map { "\t\t<dict>\n\(calendarEntryXML($0, indent: "\t\t\t"))\t\t</dict>" }.joined(separator: "\n")
-        return "\t<key>StartCalendarInterval</key>\n\t<array>\n\(dicts)\n\t</array>\n"
-    }
-
-    private func calendarEntryXML(_ cal: CalendarSchedule, indent: String = "\t\t") -> String {
-        var xml = ""
-        if let minute = cal.minute { xml += "\(indent)<key>Minute</key>\n\(indent)<integer>\(minute)</integer>\n" }
-        if let hour = cal.hour { xml += "\(indent)<key>Hour</key>\n\(indent)<integer>\(hour)</integer>\n" }
-        if let weekday = cal.weekday { xml += "\(indent)<key>Weekday</key>\n\(indent)<integer>\(weekday)</integer>\n" }
-        if let day = cal.day { xml += "\(indent)<key>Day</key>\n\(indent)<integer>\(day)</integer>\n" }
-        if let month = cal.month { xml += "\(indent)<key>Month</key>\n\(indent)<integer>\(month)</integer>\n" }
-        return xml
+        return try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0)
     }
 
     func install(_ task: AgentTask) throws {
-        let content = generatePlist(task)
+        if case .command(let executablePath, _) = task.execution {
+            var isDirectory: ObjCBool = false
+            let files = FileManager.default
+            guard executablePath.hasPrefix("/"),
+                  files.fileExists(atPath: executablePath, isDirectory: &isDirectory),
+                  !isDirectory.boolValue,
+                  files.isExecutableFile(atPath: executablePath) else {
+                throw LaunchAgentError.invalidExecutable(executablePath)
+            }
+        }
+
         do {
-            try content.write(to: plistURL(for: task), atomically: true, encoding: .utf8)
+            let content = try generatePlist(task)
+            try FileManager.default.createDirectory(at: launchAgentsDirectory, withIntermediateDirectories: true)
+            try content.write(to: plistURL(for: task), options: .atomic)
         } catch {
             throw LaunchAgentError.plistWriteFailure(error)
+        }
+    }
+
+    func enable(_ task: AgentTask) throws {
+        try install(task)
+        do {
+            try load(task)
+        } catch {
+            try? uninstall(task)
+            throw error
+        }
+    }
+
+    func disable(_ task: AgentTask) throws {
+        try unload(task)
+        do {
+            try uninstall(task)
+        } catch {
+            try? load(task)
+            throw error
         }
     }
 

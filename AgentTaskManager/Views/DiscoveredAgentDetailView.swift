@@ -2,13 +2,14 @@ import SwiftUI
 
 struct DiscoveredAgentDetailView: View {
     let agent: DiscoveredLaunchAgent
-    let onSave: (AgentTask) -> Void
+    let onSave: (AgentTask) throws -> Void
 
     @State private var viewModel = CreateEditTaskViewModel()
+    @State private var saveError: String?
 
     var body: some View {
         VStack(spacing: 0) {
-            TaskFormContent(viewModel: viewModel)
+            TaskFormContent(viewModel: viewModel, saveError: saveError)
 
             Divider()
 
@@ -16,9 +17,14 @@ struct DiscoveredAgentDetailView: View {
                 Spacer()
                 Button("Discard", role: .cancel) {
                     viewModel.populate(from: agent.draftAgentTask())
+                    saveError = nil
                 }
                 Button("Save") {
-                    onSave(viewModel.buildTask(editing: agent.draftAgentTask()))
+                    do {
+                        try onSave(viewModel.buildTask(editing: agent.draftAgentTask()))
+                    } catch {
+                        saveError = error.localizedDescription
+                    }
                 }
                 .disabled(!viewModel.isValid)
                 .buttonStyle(.borderedProminent)
@@ -32,6 +38,7 @@ struct DiscoveredAgentDetailView: View {
         }
         .onChange(of: agent.id) {
             viewModel.populate(from: agent.draftAgentTask())
+            saveError = nil
         }
     }
 }

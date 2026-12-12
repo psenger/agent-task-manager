@@ -21,8 +21,10 @@
 		7B789635B017D5DF2A39529A /* TaskListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 049AB683FA78D7688CA25808 /* TaskListViewModel.swift */; };
 		A24FB562C9DACF4D1AC2B175 /* TaskListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EB7D92519625CC422ADBF95 /* TaskListView.swift */; };
 		B1F0FD042771738406BEB60D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C56786DF792AD4A05F5CD13 /* ContentView.swift */; };
+		B26CD67E088F4A528C4D2F79 /* CopyTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B75E354CC35F4D7D9C1CA9DF /* CopyTaskView.swift */; };
 		B52A965426C123256A7C7F0F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E138DB4CC9C6E6A9001AFC2C /* Assets.xcassets */; };
 		B8C8FA1150DB7A45EB76B9FE /* AgentTaskManagerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C5CEF435A321AA8F9E4D40A /* AgentTaskManagerUITests.swift */; };
+		CBA089FF9ECA49238CE9BBE0 /* CopyTaskTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A19AEC84AA44E2492A13984 /* CopyTaskTests.swift */; };
 		D07A6ACF9E51CCD2985BDD77 /* LaunchAgentServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 693A66534E32B85F4C88C3E9 /* LaunchAgentServiceTests.swift */; };
 		E6DB940824D2E52BA602DFD7 /* CreateEditTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E5790689A84D261C326C319 /* CreateEditTaskView.swift */; };
 		CC11AA2233BB4455DD667788 /* TaskFormContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB99AA8877665544332211EE /* TaskFormContent.swift */; };
@@ -57,10 +59,12 @@
 		4EB7D92519625CC422ADBF95 /* TaskListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListView.swift; sourceTree = "<group>"; };
 		5C56786DF792AD4A05F5CD13 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		693A66534E32B85F4C88C3E9 /* LaunchAgentServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAgentServiceTests.swift; sourceTree = "<group>"; };
+		9A19AEC84AA44E2492A13984 /* CopyTaskTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyTaskTests.swift; sourceTree = "<group>"; };
+		B75E354CC35F4D7D9C1CA9DF /* CopyTaskView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyTaskView.swift; sourceTree = "<group>"; };
 		6C5CEF435A321AA8F9E4D40A /* AgentTaskManagerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentTaskManagerUITests.swift; sourceTree = "<group>"; };
 		6E5790689A84D261C326C319 /* CreateEditTaskView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateEditTaskView.swift; sourceTree = "<group>"; };
 		BB99AA8877665544332211EE /* TaskFormContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskFormContent.swift; sourceTree = "<group>"; };
-		758E5CFB25CB242BC42ACC27 /* AgentTaskManager.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AgentTaskManager.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		758E5CFB25CB242BC42ACC27 /* Agent Task Manager.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Agent Task Manager.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		83A3E29DB407F6CF1CB0DF50 /* RunHistoryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunHistoryService.swift; sourceTree = "<group>"; };
 		945FBCEABDC34E8BB22735B3 /* AgentTask.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentTask.swift; sourceTree = "<group>"; };
 		9D9242317AA4B7AD7184ED37 /* AppContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppContainer.swift; sourceTree = "<group>"; };
@@ -94,6 +98,7 @@
 		861EC4B9E9A4EF169D97BC37 /* AgentTaskManagerTests */ = {
 			isa = PBXGroup;
 			children = (
+				9A19AEC84AA44E2492A13984 /* CopyTaskTests.swift */,
 				693A66534E32B85F4C88C3E9 /* LaunchAgentServiceTests.swift */,
 			);
 			path = AgentTaskManagerTests;
@@ -112,7 +117,7 @@
 		8FF0F0B3D16A5B9F7E39A7D2 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				758E5CFB25CB242BC42ACC27 /* AgentTaskManager.app */,
+				758E5CFB25CB242BC42ACC27 /* Agent Task Manager.app */,
 				DB15A4175EAD1383F9224C3C /* AgentTaskManagerTests.xctest */,
 				A5A10F22FEA98721173EACD8 /* AgentTaskManagerUITests.xctest */,
 			);
@@ -123,6 +128,7 @@
 			isa = PBXGroup;
 			children = (
 				5C56786DF792AD4A05F5CD13 /* ContentView.swift */,
+				B75E354CC35F4D7D9C1CA9DF /* CopyTaskView.swift */,
 				6E5790689A84D261C326C319 /* CreateEditTaskView.swift */,
 				44DA5C4A1BF63095CF200DE2 /* DiscoveredAgentDetailView.swift */,
 				BB99AA8877665544332211EE /* TaskFormContent.swift */,
@@ -229,7 +235,7 @@
 			packageProductDependencies = (
 			);
 			productName = AgentTaskManager;
-			productReference = 758E5CFB25CB242BC42ACC27 /* AgentTaskManager.app */;
+			productReference = 758E5CFB25CB242BC42ACC27 /* Agent Task Manager.app */;
 			productType = "com.apple.product-type.application";
 		};
 		B0E323B7DA4C4CF5995E8A35 /* AgentTaskManagerUITests */ = {
@@ -313,6 +319,7 @@
 				1BB9C84637F14E3970A895AF /* AgentTaskRepository.swift in Sources */,
 				4BD8E9C632F170DCE7DE5C7D /* AppContainer.swift in Sources */,
 				B1F0FD042771738406BEB60D /* ContentView.swift in Sources */,
+				B26CD67E088F4A528C4D2F79 /* CopyTaskView.swift in Sources */,
 				E6DB940824D2E52BA602DFD7 /* CreateEditTaskView.swift in Sources */,
 				76A73611FD801E2C884F09B6 /* CreateEditTaskViewModel.swift in Sources */,
 				0791B62CD0C0AD721E5D8ECB /* DiscoveredAgentDetailView.swift in Sources */,
@@ -341,6 +348,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CBA089FF9ECA49238CE9BBE0 /* CopyTaskTests.swift in Sources */,
 				D07A6ACF9E51CCD2985BDD77 /* LaunchAgentServiceTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -486,14 +494,17 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Agent Task Manager";
+				INFOPLIST_KEY_CFBundleDisplayName = "$(PRODUCT_NAME)";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.psenger.AgentTaskManager;
+				PRODUCT_MODULE_NAME = AgentTaskManager;
+				PRODUCT_NAME = "Agent Task Manager";
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -511,7 +522,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.psenger.AgentTaskManagerTests;
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AgentTaskManager.app/Contents/MacOS/AgentTaskManager";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Agent Task Manager.app/Contents/MacOS/Agent Task Manager";
 			};
 			name = Debug;
 		};
@@ -538,14 +549,17 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Agent Task Manager";
+				INFOPLIST_KEY_CFBundleDisplayName = "$(PRODUCT_NAME)";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.psenger.AgentTaskManager;
+				PRODUCT_MODULE_NAME = AgentTaskManager;
+				PRODUCT_NAME = "Agent Task Manager";
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -563,7 +577,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.psenger.AgentTaskManagerTests;
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AgentTaskManager.app/Contents/MacOS/AgentTaskManager";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Agent Task Manager.app/Contents/MacOS/Agent Task Manager";
 			};
 			name = Release;
 		};

@@ -3,11 +3,10 @@ import Foundation
 struct AgentTask: Identifiable, Codable, Hashable, Sendable {
     var id: UUID = UUID()
     var name: String
-    var taskFilePath: String
+    var execution: TaskExecution
     var workingDirectory: String
     var stdoutPath: String
     var stderrPath: String
-    var claudeBinaryPath: String = "/usr/local/bin/claude"
     var schedule: AgentSchedule
     var isEnabled: Bool = false
     var createdAt: Date = Date()
@@ -26,6 +25,56 @@ struct AgentTask: Identifiable, Codable, Hashable, Sendable {
         case .calendar(let entries):
             return entries.map { $0.shortDescription }.joined(separator: ", ")
         }
+    }
+}
+
+enum TaskExecution: Codable, Hashable, Sendable {
+    static let defaultLLMCLIPath = "/usr/local/bin/claude"
+
+    case prompt(filePath: String, cliPath: String)
+    case command(executablePath: String, arguments: [String])
+
+    var isCommand: Bool {
+        if case .command = self { return true }
+        return false
+    }
+
+    var programArguments: [String] {
+        switch self {
+        case .prompt(let filePath, let cliPath):
+            [cliPath, "-p", "run the prompt @\(URL(fileURLWithPath: filePath).lastPathComponent)"]
+        case .command(let executablePath, let arguments):
+            [executablePath] + arguments
+        }
+    }
+}
+
+extension AgentTask {
+    private enum CodingKeys: String, CodingKey {
+        case id, name, execution, workingDirectory, stdoutPath, stderrPath, schedule, isEnabled, createdAt
+    }
+
+    private struct LegacyPrompt: Decodable {
+        let taskFilePath: String
+        let claudeBinaryPath: String
+    }
+
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        if values.contains(.execution) {
+            execution = try values.decode(TaskExecution.self, forKey: .execution)
+        } else {
+            let prompt = try LegacyPrompt(from: decoder)
+            execution = .prompt(filePath: prompt.taskFilePath, cliPath: prompt.claudeBinaryPath)
+        }
+        id = try values.decode(UUID.self, forKey: .id)
+        name = try values.decode(String.self, forKey: .name)
+        workingDirectory = try values.decode(String.self, forKey: .workingDirectory)
+        stdoutPath = try values.decode(String.self, forKey: .stdoutPath)
+        stderrPath = try values.decode(String.self, forKey: .stderrPath)
+        schedule = try values.decode(AgentSchedule.self, forKey: .schedule)
+        isEnabled = try values.decode(Bool.self, forKey: .isEnabled)
+        createdAt = try values.decode(Date.self, forKey: .createdAt)
     }
 }
 

@@ -10,7 +10,7 @@ struct TaskListView: View {
                 Section("My Tasks") {
                     ForEach(viewModel.tasks) { task in
                         TaskRowView(task: task)
-                            .tag(TaskSelection.managed(task))
+                            .tag(TaskSelection.managed(task.id))
                     }
                 }
             }
@@ -67,6 +67,7 @@ private struct TaskRowView: View {
                 set: { viewModel.setEnabled($0, for: task) }
             ))
             .labelsHidden()
+            .disabled(viewModel.isChangingEnabledState(task.id))
         }
         .padding(.vertical, 2)
     }

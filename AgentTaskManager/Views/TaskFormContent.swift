@@ -3,13 +3,51 @@ import AppKit
 
 struct TaskFormContent: View {
     @Bindable var viewModel: CreateEditTaskViewModel
+    var allowsTaskKindSelection = false
+    var saveError: String?
 
     var body: some View {
         Form {
             Section("Task") {
                 TextField("Name", text: $viewModel.name)
-                FileBrowseField("Task File (.md)", path: $viewModel.taskFilePath, isDirectory: false)
+                if allowsTaskKindSelection {
+                    Picker("Task Type", selection: $viewModel.taskKind) {
+                        ForEach(CreateEditTaskViewModel.TaskKind.allCases, id: \.self) {
+                            Text($0.rawValue).tag($0)
+                        }
+                    }
+                }
+                if viewModel.taskKind == .prompt {
+                    FileBrowseField("Task File (.md)", path: $viewModel.taskFilePath, isDirectory: false)
+                } else {
+                    FileBrowseField("Executable Path", path: $viewModel.executablePath, isDirectory: false)
+                    if let message = viewModel.commandValidationMessage {
+                        Text(message).foregroundStyle(.secondary)
+                    }
+                }
                 FileBrowseField("Working Directory", path: $viewModel.workingDirectory, isDirectory: true)
+            }
+
+            if viewModel.taskKind == .command {
+                Section("Arguments") {
+                    ForEach($viewModel.arguments) { $argument in
+                        HStack {
+                            TextField("Argument", text: $argument.value)
+                            Button {
+                                viewModel.arguments.removeAll { $0.id == argument.id }
+                            } label: {
+                                Label("Remove Argument", systemImage: "minus.circle")
+                            }
+                            .labelStyle(.iconOnly)
+                            .buttonStyle(.borderless)
+                        }
+                    }
+                    Button {
+                        viewModel.arguments.append(.init())
+                    } label: {
+                        Label("Add Argument", systemImage: "plus.circle")
+                    }
+                }
             }
 
             Section("Output") {
@@ -71,9 +109,17 @@ struct TaskFormContent: View {
                 }
             }
 
-            Section("Advanced") {
-                TextField("Claude Binary Path", text: $viewModel.claudeBinaryPath)
-                Toggle("Enable on Save", isOn: $viewModel.isEnabled)
+            if viewModel.taskKind == .prompt {
+                Section("Advanced") {
+                    TextField("LLM CLI Path", text: $viewModel.llmCLIPath)
+                    Text("Runs with Claude Code.")
+                        .foregroundStyle(.secondary)
+                    Toggle("Enable on Save", isOn: $viewModel.isEnabled)
+                }
+            }
+
+            if let saveError {
+                Text(saveError).foregroundStyle(.red)
             }
         }
         .formStyle(.grouped)
