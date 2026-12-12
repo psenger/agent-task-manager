@@ -19,6 +19,7 @@
 		5370987A9374062BBDA023DF /* TaskDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C93CDD26D983D53653AF24BF /* TaskDetailViewModel.swift */; };
 		76A73611FD801E2C884F09B6 /* CreateEditTaskViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C3AF8746E30FFF87A296B9E /* CreateEditTaskViewModel.swift */; };
 		7B789635B017D5DF2A39529A /* TaskListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 049AB683FA78D7688CA25808 /* TaskListViewModel.swift */; };
+		81A18599707BE27DBA9C258A /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 23BF2DCB3CEFF17DD413CD8A /* LICENSE */; };
 		A24FB562C9DACF4D1AC2B175 /* TaskListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EB7D92519625CC422ADBF95 /* TaskListView.swift */; };
 		B1F0FD042771738406BEB60D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C56786DF792AD4A05F5CD13 /* ContentView.swift */; };
 		B26CD67E088F4A528C4D2F79 /* CopyTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B75E354CC35F4D7D9C1CA9DF /* CopyTaskView.swift */; };
@@ -52,6 +53,7 @@
 /* Begin PBXFileReference section */
 		049AB683FA78D7688CA25808 /* TaskListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListViewModel.swift; sourceTree = "<group>"; };
 		0EFBF59586ECDFD8B3A21BDC /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		23BF2DCB3CEFF17DD413CD8A /* LICENSE */ = {isa = PBXFileReference; path = LICENSE; sourceTree = "<group>"; };
 		2777DAD36FA8D26CA3126951 /* DiscoveredLaunchAgent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoveredLaunchAgent.swift; sourceTree = "<group>"; };
 		2C3AF8746E30FFF87A296B9E /* CreateEditTaskViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateEditTaskViewModel.swift; sourceTree = "<group>"; };
 		3B734ABCD6C1C17940BC8DE8 /* RunRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunRecord.swift; sourceTree = "<group>"; };
@@ -107,6 +109,7 @@
 		8892C99A74FC310BF49C9C5D = {
 			isa = PBXGroup;
 			children = (
+				23BF2DCB3CEFF17DD413CD8A /* LICENSE */,
 				ADDA8C4BDB14F3D7F110F282 /* AgentTaskManager */,
 				861EC4B9E9A4EF169D97BC37 /* AgentTaskManagerTests */,
 				CD01CA0C35A6E1C1C54F9419 /* AgentTaskManagerUITests */,
@@ -304,6 +307,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B52A965426C123256A7C7F0F /* Assets.xcassets in Resources */,
+				81A18599707BE27DBA9C258A /* LICENSE in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -494,14 +498,14 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "$(PRODUCT_NAME)";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.psenger.AgentTaskManager;
 				PRODUCT_MODULE_NAME = AgentTaskManager;
 				PRODUCT_NAME = "Agent Task Manager";
@@ -549,14 +553,14 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "$(PRODUCT_NAME)";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.psenger.AgentTaskManager;
 				PRODUCT_MODULE_NAME = AgentTaskManager;
 				PRODUCT_NAME = "Agent Task Manager";
